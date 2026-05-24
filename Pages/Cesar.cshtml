@@ -1,0 +1,35 @@
+@page
+@model ProgramasRazor.Pages.CesarModel
+
+<h1>Cifrado César</h1>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Mensaje</label>
+        <textarea asp-for="Mensaje" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Desplazamiento</label>
+        <input asp-for="N" class="form-control" />
+    </div>
+
+    <button type="submit" asp-page-handler="Codificar" class="btn btn-success">
+        Codificar
+    </button>
+
+    <button type="submit" asp-page-handler="Decodificar" class="btn btn-danger">
+        Decodificar
+    </button>
+
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Resultado))
+{
+    <hr />
+
+    <h3>Resultado</h3>
+
+    <p>@Model.Resultado</p>
+}

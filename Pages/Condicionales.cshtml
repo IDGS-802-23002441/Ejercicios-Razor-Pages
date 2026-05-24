@@ -1,0 +1,65 @@
+﻿@page
+@model MyApp.Namespace.CondicionalesModel
+@{
+}
+
+@{
+    var calificacion = 8;
+}
+
+<h3> Instrucciones condicionales en Razor </h3>
+<p> La calificación es: @calificacion </p>
+@if (calificacion >= 8)
+{
+    <p>¡Aprobado!</p>
+}
+else
+{
+    <p>Reprobado. ¡Sigue intentando!</p>
+}
+
+<br/>
+
+<h3> Instrucciones condicionales Else-If </h3>
+@{
+    var precio = 25;
+}
+<p> El precio del producto es: $@precio </p>
+@if (precio < 20)
+{
+    <p>¡Producto económico!</p>
+}
+else if (precio >= 20 && precio <= 50)
+{
+    <p>Producto de precio medio.</p>
+}
+else
+{
+    <p>Producto caro.</p>
+}
+<br/>
+
+<h3> Condicionales Multiples con Switch-Case</h3>
+@{
+    var diasemana = DateTime.Now.DayOfWeek;
+    var dia = diasemana.ToString();
+    var mensaje = "";
+
+    switch(diasemana)
+    {
+        case DayOfWeek.Monday:
+        case DayOfWeek.Tuesday:
+        case DayOfWeek.Wednesday:
+        case DayOfWeek.Thursday:
+        case DayOfWeek.Friday:
+            mensaje = $"{dia} - Día laboral";
+            break;
+        case DayOfWeek.Saturday:
+        case DayOfWeek.Sunday:
+            mensaje = $"{dia} - Fin de semana";
+            break;
+    }
+}
+<p> Fecha: @DateTime.Now.ToString("yyyy-MM-dd") </p>
+<p> Día: @dia </p>
+<p> @mensaje </p>

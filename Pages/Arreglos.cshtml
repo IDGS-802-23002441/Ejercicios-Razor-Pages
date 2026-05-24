@@ -1,0 +1,41 @@
+@page
+@model ProgramasRazor.Pages.ArreglosModel
+
+<h1>Arreglos Aleatorios</h1>
+
+<form method="post">
+    <button type="submit" class="btn btn-primary">
+        Generar
+    </button>
+</form>
+
+@if (Model.Numeros != null)
+{
+    <hr />
+
+    <h3>Arreglo Aleatorio</h3>
+
+    <p>
+        @foreach (var n in Model.Numeros)
+        {
+            @n <text> </text>
+        }
+    </p>
+
+    <h3>Arreglo Ordenado</h3>
+
+    <p>
+        @foreach (var n in Model.Ordenados)
+        {
+            @n <text> </text>
+        }
+    </p>
+
+    <p><strong>Suma:</strong> @Model.Suma</p>
+
+    <p><strong>Promedio:</strong> @Model.Promedio</p>
+
+    <p><strong>Moda:</strong> @Model.Moda</p>
+
+    <p><strong>Mediana:</strong> @Model.Mediana</p>
+}

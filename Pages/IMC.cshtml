@@ -1,0 +1,31 @@
+@page
+@model ProgramasRazor.Pages.IMCModel
+
+<h1>Calculadora IMC</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Peso (kg)</label>
+        <input asp-for="Peso" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Altura (m)</label>
+        <input asp-for="Altura" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+@if (Model.IMC > 0)
+{
+    <hr />
+
+    <h3>Resultado</h3>
+
+    <p><strong>IMC:</strong> @Model.IMC</p>
+
+    <p><strong>Clasificación:</strong> @Model.Clasificacion</p>
+
+    <img src="@Model.Imagen" width="300" />
+}

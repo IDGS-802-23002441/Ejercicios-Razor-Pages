@@ -1,0 +1,19 @@
+﻿@page
+@model MyApp.Namespace.SintaxisBasicaModel
+@{
+}
+
+@{
+    var nombre = "Lorena";
+}
+
+<p> El valor de la variable nombre es: @nombre </p>
+
+@{
+    var bienvenida = $"¡Hola, {nombre}! Bienvenida a Razor Pages.";
+    var diaSemana = DateTime.Now.DayOfWeek;
+    var mensajeDia = $"Hoy es {diaSemana}.";
+}
+
+<p>@bienvenida </p>
+<p>@mensajeDia </p>

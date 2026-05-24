@@ -1,0 +1,46 @@
+@page
+@model ProgramasRazor.Pages.ExpresionModel
+
+<h1>Expresión (ax + by)^n</h1>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>a</label>
+        <input asp-for="A" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>b</label>
+        <input asp-for="B" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>x</label>
+        <input asp-for="X" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>y</label>
+        <input asp-for="Y" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>n</label>
+        <input asp-for="N" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Calcular
+    </button>
+
+</form>
+
+@if (Model.Resultado != 0)
+{
+    <hr />
+
+    <h3>Resultado</h3>
+
+    <p>@Model.Resultado</p>
+}
